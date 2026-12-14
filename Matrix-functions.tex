@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{152F41}
+\definecolor{accent}{HTML}{006F71}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdfauthor={Independent AI research experiment},pdfsubject={CC0 1.0 Universal},pdftitle={The cost of partial information about analytic matrix functions}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\textsf{\small\color{accent} MATRIX FUNCTIONS}}
+\rhead{\textsf{\small\color{ink}Matrix functions v0.1 \quad 13 December 2026}}
+\lfoot{\textsf{\footnotesize\color{ink}AI-generated draft \quad / \quad Specialist review requested}}
+\rfoot{\textsf{\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\def\heading#1{\par{\LARGE\bfseries\color{ink}#1\par}\vspace{3pt}}
+\def\sub#1{\par\vspace{4pt}{\large\bfseries\color{accent}#1\par}}
+\newcommand{\K}{\mathbb K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\fr}{\mathrm F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\barl}{\log_2\log_2 n}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\logscale}{\frac{n\log_2 n}{\barl}}
+\newcommand{\logbench}{B_n}
+\newcommand{\md}{\mathcal H}
+\newcommand{\msc}{\mathcal M}
+\newcommand{\Pp}{P_\pi}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\hlabel}[1]{\textbf{\color{ink}#1.}}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Rk}{\operatorname{R}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\RR}{\mathrm R_{\mathbb R}}
+\newcommand{\om}{\omega_{\mathbb R}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Rr}{\mathrm R_{\mathbb C}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Dscr}{\mathcal D}
+\newcommand{\Lscr}{\mathcal L}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Gcal}{\mathcal G}
+\begin{document}
+\raggedbottom
+\heading{The cost of partial information\\[2pt] about analytic matrix functions}
+\textsf{\color{accent}A lower bound with free advice, and applications to matrix equations}
+
+Take a non-affine analytic scalar function on the domain below and apply it to a matrix by functional calculus. Suppose a circuit need only get one percent of the entries exactly right. Even if the positions may vary with the input, we obtain a lower bound of the order of the real tensor rank of square matrix multiplication. This includes the exponential, logarithm, inverse and square root. A second formulation allows a helper to supply almost the entire output dimension in real numbers.
+
+\sub{1. The main result}
+Write \(N=n^2\) and \(\RR(n)\) for the real tensor rank of \(n\times n\) matrix multiplication. Let \(\Omega\subseteq\C\) be connected, open, invariant under conjugation and meeting \(\R\). Let \(f\) be holomorphic on \(\Omega\), with \(f(\bar z)=\overline{f(z)}\). Write \(\F(X)=f(X)\) on the open set of real matrices with spectrum in \(\Omega\). On a simple spectrum this sends \(S\diag(x_i)S^{-1}\) to \(S\diag(f(x_i))S^{-1}\).
+
+A fixed acyclic circuit has free affine maps and copying. It pays \(k\) slots for any scalar gate of \(k\) real arguments. A helper supplies \(q\) reals depending on the entire matrix. We allow either locally Lipschitz gates and locally Lipschitz help, or \(C^1\) gates and \emph{arbitrary} help, with the precise conventions on page 2.
+
+\hlabel{Theorem A} Fix \(0<\epsilon\le1\). Suppose \(f\) is non-affine. On a positive-measure set of inputs suppose the circuit output deviates from \(\F(X)\) by an element of a fixed set of Hausdorff dimension at most \(d\). If \(d+q\le(1-\epsilon)N\), the number \(s\) of paid slots satisfies
+\[
+                         \boxed{\quad s\ge c_\epsilon\,\RR(n)\qquad(n\ge n_0(\epsilon)).\quad}
+\]
+Here \(c_\epsilon>0\). The same conclusion holds for real symmetric inputs, including a positive-measure subset of the positive-definite cone, using \(N_s=n(n+1)/2\) in the budget in place of \(N\). This is Theorem D in the appendix. The constants and the starting size depend only on \(\epsilon\), even if \(f\), the domain and the circuit vary with \(n\). In particular, for fan-in at most two the same order is required in gates.
+
+\textbf{Other targets.} Theorems B and C give related bounds for applying and inverting linear operators, including Lyapunov equations and regular branches of algebraic Riccati equations. They allow a separate system parameter to be preprocessed freely.
+
+\textbf{What follows directly.} This gives \(\Omega_\epsilon(n^2)\) slots without any external exponent theorem. Indeed the output matrices of all products span the \(n^2\)-dimensional output space, so a rank decomposition needs at least \(n^2\) terms. Any stronger lower bound for exact real tensor rank transfers with the same constant factor. The constant can be extremely small.
+
+\textbf{Scope.} Lemma 3 is a reusable transfer test. The argument requires exact structural information on the error. It gives no bound for norm tolerance alone, finite grids or unrestricted Boolean circuits.
+\newpage
+\heading{2. Circuits and error sets}
+All matrices are real inputs in standard coordinates unless stated otherwise. Count paid slots with multiplicity. Free linear coefficients are fixed independently of the input and help. A gate may act on any affine combinations of earlier signals, inputs and help. We allow arbitrary depth and no uniform bound on slopes. All local regularity conditions refer to open domains.
+
+\sub{Two alternatives for help}
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item Locally Lipschitz gates, with the helper a locally Lipschitz function of the data.
+\item Continuously differentiable gates, with arbitrary real help. Each gate may even return the value of any one of countably many \(C^1\) functions on open domains. Selection rules may be arbitrary.
+\end{itemize}
+A positive-measure success set means a measurable subset of positive Lebesgue measure. No regularity of an arbitrary selection rule is implicit. In Theorem A the only data are the \(N\) entries of the matrix. In the later applications there is an additional program parameter held fixed during data differentiation. There the gate functions, offsets, helper and error set may depend on that parameter. The wiring and free linear coefficients must remain fixed.
+
+\sub{Three readings of Theorem A}
+\textbf{Entry agreement.} If at least \(m\) entries are right at each successful input, the error belongs to a finite union of coordinate spaces of dimension \(N-m\). Thus \(m-q\ge\epsilon N\) suffices. The circuit need not say which entries are right.
+
+\textbf{Rank plus corruption.} For \(0\le r\le n\), allow an error of matrix rank at most \(r\) plus \(t\) arbitrary corrupted entries. Then
+\[
+                     d\le 2nr-r^2+t,\qquad
+               (n-r)^2-t-q\ge\epsilon N\quad\text{suffices}.
+\]
+Indeed a matrix of rank \(a\le r\) has a nonsingular \(a\)-square pivot. The rows and columns through that pivot determine it by the Schur complement, using \(2na-a^2\) parameters. The remaining \(t\) entries use at most \(t\) more. There are finitely many pivot and support choices, each with locally Lipschitz charts. The zero matrix is handled directly.
+
+\textbf{Arbitrary help.} In the second model the helper may encode the entire input into one real by a discontinuous injection. The bound still applies, since it controls what the paid gates can recover from that encoding. Once \(q=N\) the helper can simply hand over the answer. If \(f\) is affine the entire problem is free.
+
+\textbf{One joint budget.} With one percent of the entries correct and no helper, take \(d\le0.99N\). With exact output and \(q\le0.99N\), take \(d=0\). Both examples have \(\epsilon=0.01\). The two allowances cannot simply be combined.
+
+The error set must be fixed as the data vary. An arbitrarily small ball of positive radius has full dimension. For limits of bounded-rank tensors one instead encounters \emph{border rank}, which can be smaller than exact tensor rank. A bound on the norm of the output error alone supplies neither a tensor degeneration nor the Jacobian restriction below. Ordinary numerical approximation remains outside this theorem.
+\newpage
+\heading{3. A necessary condition on Jacobians}
+Let the data and output spaces have dimension \(m\) and the target be \(C^1\). At a point with data Jacobian \(C\), we seek
+\[
+              \rk(C-A(z))\le d+q,\qquad
+              \rk\left(\partial A/\partial z_i\right)\le1
+                        \quad (1\le i\le s).                       \tag{1}
+\]
+Here \(A\) is a polynomial matrix in \(s\) scalar slots, with coefficients from the fixed affine wiring. The second assertion holds identically in \(z\).
+
+\hlabel{Lemma 1} Either circuit model yields (1) at a point of the success set outside any specified null exceptional set. In the arbitrary-help case one may use a witnessing branch and advice value at that point.
+
+\textit{Linearization.} Let \(v\) be the tuple of incoming signals to a gate. Wherever \(v\) and the composed signal \(g(v)\) are differentiable in the data, \(\ker Dv\subseteq\ker D(g(v))\) by local Lipschitz continuity. Indeed, a displacement of size \(o(|t|)\) on a line gives output variation of the same order. Thus the derivative row is a linear combination of the incoming derivative rows. Use one coefficient \(z_i\) per slot. With help variation set to zero this gives \(A(z)\). It is polynomial by acyclicity. Varying one slot injects a scalar multiple of one upstream linear form, propagated through fixed downstream linear operations at the other slot values. The resulting derivative is an outer product.
+
+\textit{Locally Lipschitz help.} By Rademacher, all data signals are differentiable simultaneously almost everywhere. Retaining the helper variation adds an operator of rank at most \(q\) to \(A\). The error Jacobian has rank at most \(d\) almost everywhere on the success set. Otherwise some \(p\)-minor with \(p>d\) is nonzero on a positive-measure subset. Slice by the other input coordinates using Fubini and apply the Lipschitz area formula to the indicated \(p\) output coordinates. A slice image has positive \(p\)-volume, impossible for a projection of the error set. Work on countably many local Lipschitz patches. This proves (1).
+
+\textit{Arbitrary help.} Freeze a branch at each gate and write the residual as \(R(x,u)\), where \(u\in\R^q\) is the independent helper input. At a point where a \(p\)-minor of \(D_xR\) is nonzero with \(p>d+q\), the indicated residual coordinates together with the other \(m-p\) data coordinates and \(u\) are local \(C^1\) coordinates. Successful pairs in this chart have dimension at most
+\[
+                          d+(m-p)+q<m .
+\]
+This uses the product bound with a Euclidean factor, obtained by covering the bounded factor with \(O(r^{-k})\) cubes of side \(r\) for dimension \(k\), and local Lipschitz continuity of the inverse chart. Their data projection is null. Countably many charts and branch choices suffice. The union is taken over all these charts before any advice or selection rule is evaluated. No measurability of the rule or of the error set was used. Outside this null set a successful pair gives (1) by ordinary differentiation with \(u\) held fixed. \finish
+\newpage
+\heading{4. Extracting a product with two orientations}
+Use complex coordinates and the bilinear pairing \(\langle V,U\rangle=\tr(V^\top U)\), with no conjugation. Tensor rank is the minimum number of products of three linear forms summing to the trilinear form. We identify a bilinear map with its pairing against a dual vector. In particular the rank of \(\langle Z,XY\rangle\) on \(b\)-square matrices is \(\Rr(b)\).
+
+\hlabel{Lemma 2} Suppose
+\[
+ T(H,u,v)=\langle V(v),H U(u)\rangle+
+                \langle U'(u),H V'(v)\rangle
+\]
+for arbitrary \(H\in\C^{n\times n}\). The four maps are linear with \(n\) rows and respective pair widths \(M_1,M_2\). If \(T(P,\cdot,\cdot)\) has matrix rank \(k\) for some \(P\), then \(T\) contains a full square product by separate linear substitutions whenever
+\[
+                     b\ge1,\qquad b\big(n+2(M_1+M_2)\big)\le k/2 .
+\]
+
+\textit{Proof.} Swap \(u,v\) and the names of the maps if needed so the first pairing at \(P\) has rank at least \(k/2\). Choose \(B,D\in\C^{b\times n}\) so that both maps
+\[
+          u\longmapsto (B U(u),D U'(u)),\qquad v\longmapsto D V(v)
+\]
+have maximal possible ranks simultaneously. Each condition contains the nonvanishing set of a nonzero minor, with the empty minor allowed. Their product is nonzero.
+
+Let \(K_u,K_v\) be the respective kernels. Let \(L_u,L_v\) be the spans of the rows of \(U(K_u),V(K_v)\). The first image contains all pairs \((Y_0,0)\) with rows of \(Y_0\) in \(L_u\). To prove this, perturb \(B\) by \(tE\), with \(D\) fixed. The perturbation sends the kernel into the original image. Indeed put the unperturbed map in bases with an identity block and zeros elsewhere. Border the identity by one row and column. The coefficient of \(t\) in this identically zero minor is the corresponding kernel-to-quotient entry. Thus \((EU(K_u),0)\) is in the image for every \(E\). Selecting one row at a time proves the assertion. Perturbing \(D\) in the second map proves the analogous assertion for \(L_v\).
+
+If the dot product between \(L_v,L_u\) has rank \(p\), the first pairing at \(P\) restricted to the kernels has rank at most \(np\), by summing over rows. Restriction loses at most \(b(2M_1+M_2)\) rank. More explicitly,
+\[
+ np\ge k/2-b(2M_1+M_2)\ge bn
+\]
+by the hypothesis on \(b\), so \(p\ge b\). Choose matrices \(R,S\) of \(b\) rows in \(L_u,L_v\) with \(RS^\top=I_b\). By fixed linear lifts arrange
+\[
+       B U(u)=YR,\qquad D U'(u)=0,\qquad D V(v)=ZS .
+\]
+Setting \(H=D^\top X B\) gives \(T=\langle ZS,XYR\rangle=\langle Z,XY\rangle\). \finish
+\newpage
+\heading{5. A transfer test for other targets}
+The transfer below uses only algebraic data at one point. Lemma 1 allows us to select such a point from a positive-measure success set. Correctness at an arbitrary isolated input would not suffice. The auxiliary curves test the target, and the circuit need never succeed along them.
+
+\sub{Derivations at the chosen point}
+Fix a countable subfield \(K\subset\C\) containing the wiring constants and any fixed coefficients needed in the proof. Suppose a tuple of numerical matrices \(\xi\) is equipped with derivations \(\delta_H\) on \(K(\xi)\), linear in a matrix direction \(H\), fixing \(K\). It suffices to specify directions at matrix units and take complex linear combinations of the resulting values. Extend to the field \(E=K(\xi,z)\) of the actual slot values by adjoining a transcendence basis, assigning it derivative zero, then extending through algebraic generators. For a minimal polynomial \(p\) of a generator \(w\), prescribe \(\delta w=-(\delta p)(w)/p'(w)\), differentiating the coefficients in the numerator. Characteristic zero makes the denominator nonzero. This respects the relation and extends by the field rules.
+
+Consequently \((H,w)\mapsto(\delta_H A)w\) has tensor rank at most \(s\), by (1) and the chain rule for polynomials. It is irrelevant whether a choice of \(z\) varies regularly with the data.
+
+\sub{The test}
+Let \(D(t)=L(t)+Q(t)A\) be an \(m\)-square matrix of formal power series over \(E\), with \(A=A(z)\) held constant in \(t\). We shall have \(m=\Theta(n^2)\). Suppose
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item \(\operatorname{nullity}D(0)\ge\epsilon m\), and some minor of size at least \((1-\epsilon/2)m\) is nonzero of order at most \(Cm\). Order means the first exponent with nonzero coefficient.
+\item Writing \(D_H^\circ=\delta_H L+(\delta_H Q)A\), there is a fixed direction \(P\) with \(D_P^\circ=D'(t)\). Here derivations on series act coefficientwise, fixing \(t\).
+\item For each bounded \(\ell\), the operator \([t^\ell]D_H^\circ\) is a sum of boundedly many terms of the form
+\[
+               w\longmapsto B_0\big(H U_0(w)\big)
+         \quad\text{or}\quad w\longmapsto B_0\big(H^\top U_0(w)\big),
+\]
+where \(U_0\) maps to \(n\)-square matrices and \(B_0\) maps back, both linearly. Bounds may depend on \(\ell,\epsilon\), independently of \(n\).
+\end{enumerate}
+The third condition allows arbitrary linear readout of each term. When paired with a dual vector it gives precisely the two orientations of Lemma 2, since \(\langle V,H^\top U\rangle=\langle U,H V\rangle\).
+\newpage
+\heading{5.1. From a local Smith form to tensor rank}
+\hlabel{Lemma 3 (transfer)} Let \(m=\Theta(n^2)\) and let a polynomial matrix family \(A(z)\) in \(s\) slots have fixed coefficients in \(K\) and partial derivatives of rank at most one. Given the derivations and test \(D(t)=L(t)+Q(t)A(z)\) of Section 5, suppose conditions 1--3 hold. Then \(s=\Omega(\RR(n))\), with constants depending only on the indicated bounds and \(\epsilon\). No particular matrix function or gate model is required once these hypotheses hold.
+
+\textit{Proof.} Over \(E[[t]]\) put
+\[
+                 U(t)D(t)V(t)=\diag(t^{a_1},\ldots,t^{a_m})
+\]
+with \(U,V\) invertible over the series ring, exponents nondecreasing and \(t^\infty=0\). This local Smith form follows by choosing an entry of least order, moving it to the corner, dividing out its unit and clearing the row and column. The pivot divides every remaining entry. Iterate. The least order of an \(r\)-minor is the sum of the first \(r\) exponents by Cauchy--Binet in both directions.
+
+At least \(\epsilon m\) exponents are positive, including infinite ones. Among the first \(r\) for the witnessing minor at least \(\epsilon m/2\) are positive and their sum is at most \(Cm\). Set \(J=\max(1,\lceil 4C/\epsilon\rceil)\). At most \(Cm/J\le\epsilon m/4\) of these finite exponents exceed \(J\). By counting the remaining positive exponents, some \(1\le j\le J\) occurs \(k\ge\epsilon m/(4J)\) times. Write \(U_*\) for the corresponding rows of \(U\) and \(V_*\) for the matching columns of \(V\).
+
+Apply \(\delta_H\) to the diagonalization and take this square block. The terms in which the bases change are divisible by \(t^j\), since \(DV_*\) and \(U_*D\) are. The diagonal is constant under \(\delta_H\). Hence
+\[
+ T(H)=[t^{j-1}]U_*D_H^\circ V_*
+      =-[t^{j-1}]U_*Q(t)(\delta_H A)V_* .                  \tag{2}
+\]
+The right-hand side gives tensor rank at most \(js\) for \((H,u)\mapsto T(H)u\) by expanding the two factors flanking \(\delta_H A\) to orders summing to \(j-1\).
+
+Now take the ordinary \(t\)-derivative of the same diagonalization. Basis terms again vanish at order \(j-1\). By hypothesis 2,
+\[
+                            T(P)=j I_k .
+\]
+This identity supplies a large pairing even when the original left and right kernels pair to zero. It uses characteristic zero.
+
+By hypothesis 3 the left-hand side of (2), paired with \(v\), has the form in Lemma 2. Expand the coefficient and concatenate the matrix terms of each orientation horizontally. Since \(j\) is bounded, the total width is \(O(n)\). Thus Lemma 2 gives \(\Rr(b)\le js\) with \(b=\Omega(n)\) for large \(n\). Padding and multiplying blocks gives
+\[
+              \RR(n)\le\lceil n/b\rceil^3\RR(b)
+                       \le 4\lceil n/b\rceil^3\Rr(b).
+\]
+For the last step take the real part of each complex trilinear summand on real inputs and expand into four real terms. This proves the result. \finish
+
+\sub{How this contains the Jordan-chain argument}
+A block \(tI-J_j(0)\) has rank \(j-1\) at zero and determinant \(t^j\). Its Smith exponents are \(0,\ldots,0,j\). For \(j>1\) the left and right nullvectors at zero pair to zero under the identity. The coefficient of order \(j-1\) in the transformed derivative gives \(j\) instead. The same calculation works for a nonlinear curve, even when some other directions stay singular for the entire curve.
+\newpage
+\heading{6. Setting up the analytic target}
+Write \(Y=f(X)\) and \(C=D\F_X\). We can choose the point of Lemma 1 with simple spectrum, satisfying the generic conditions below. Work over \(\C\) with complexified derivatives of the real target. The domain of simple complex spectra in \(\Omega\) is connected. Indeed one can move a diagonalizing basis in the connected general linear group and move an ordered tuple of distinct points in a plane domain without collisions. Locally the roots and spectral projectors are holomorphic. In particular \(\F\) is holomorphic there.
+
+\sub{Genericity and the two vector fields}
+Any nontrivial holomorphic test on this domain has a null zero set on its real slice. Otherwise real analytic uniqueness on a real ball, then complex uniqueness, would force an identity. Here one can use the standard zero-set theorem for real analytic functions, or prove it by covering zeros by regular hypersurfaces of derivatives of one order below the first nonzero Taylor term. At simple spectra the same reasoning applies to symmetric tests on the eigenvalues. For tests on a labeled tuple one can multiply over all orderings. The polynomial discriminant excludes repeated eigenvalues.
+
+In particular, for \(\xi=(X,Y)\) choose the point outside the null sets of all nonidentical polynomial tests over \(K\). There are only countably many. Any polynomial relation at that point over \(K\) then holds on the entire simple-spectrum graph. A tangent vector with components in \(K(\xi)\) gives a derivation on this field by differentiating polynomials, then using the quotient rule. Every relation differentiates to zero. We use polynomial vector fields \(\mathcal V_H\) on the pair, linear in \(H\), tangent to the graph. The two choices are described below.
+
+For a constant \(P\) with entries in \(\mathbb Q(i)\subset K\), use the local flow
+\[
+                   \xi'(t)=\mathcal V_P(\xi(t)),\qquad \xi(0)=\xi .
+\]
+Its coefficients are polynomial in \(\xi,P\) over \(K\), by recursion. If \(\delta_H\xi=\mathcal V_H(\xi)\), then \(\delta_P\xi(t)=\xi'(t)\). Indeed the series coefficients are the iterated derivatives of the coordinate functions under \(\mathcal V_P\), divided by factorials. The equality concerns the target trajectory only. The slot matrix \(A\) is held fixed in this trajectory.
+
+\sub{A uniform dichotomy}
+Set \(h_0=\lceil 16/\epsilon\rceil\), and take \(n\) sufficiently large in terms of \(h_0\). If a nonzero polynomial \(p\) of total degree at most \(2h_0\) vanishes on \((x,f(x))\), use Section 7. Otherwise use Section 8. The first case includes low-degree algebraic functions. The second includes all transcendental functions and algebraic functions whose minimal relation has total degree above the cutoff.
+\newpage
+\heading{7. When the scalar graph has a short equation}
+Choose an irreducible relation \(p(x,y)=\sum c_{ab}x^a y^b\) of degree \(D\le2h_0\), including its coefficients in \(K\) before selecting the point. One irreducible factor gives an identity by analyticity. Because \(f\) is non-affine, \(D\ge2\). The partial \(p_y(x,f(x))\) is not identically zero. Indeed \(p\) depends on \(y\), and is relatively prime to \(p_y\) over \(\C(x)\) in characteristic zero. Clearing denominators in a Bezout identity rules out a common analytic branch.
+
+Use the ordered matrix polynomial
+\[
+             \mathcal P(X,Y)=\sum c_{ab}X^aY^b,\qquad
+             L=D_X\mathcal P,\quad Q=D_Y\mathcal P .
+\]
+On the graph, \(L+QC=0\). In an eigenbasis both partial operators are diagonal on the matrix units, since they are sums of left and right products by powers of \(X,Y\). They commute. Generically \(Q\) is invertible, since at a scalar pair its value is \(p_y(x,f(x))I\) and nearby simple spectra are available.
+
+Use the polynomial vector field
+\[
+                   \mathcal V_H(X,Y)=(Q(H),-L(H)).
+\]
+It is tangent to the graph wherever \(Q\) is invertible, since \(C Q=-L\). At the chosen point its first component spans all matrix directions. Define along its \(P\)-flow
+\[
+                        D(t)=L(t)+Q(t)A .
+\]
+At zero \(D(0)=Q(A-C)\), so Lemma 1 gives the required nullity. Section 6 gives \(D_P^\circ=D'\).
+
+\sub{Why the number of matrix products stays bounded}
+Each coefficient of the flow through any fixed order \(j\) is a sum of boundedly many words in \(X,Y,P\), of bounded length, by the polynomial recursion. The bounds depend only on \(D,j\). Applying \(\delta_H\) replaces one \(X\) or \(Y\) at a time by a sum of words with one occurrence of \(H\).
+
+Thus each term of a coefficient of \(D_H^\circ(t)W\) is a scalar multiple of a word with one occurrence of \(H\) and one of \(W\) or \(A(W)\). All other factors are fixed. If \(H\) comes first, this has the form \(B_0(HU_0(W))\). If it comes second, transpose the word, use \(H^\top\) and transpose the result back in the final linear map. This verifies hypothesis 3. It remains to bound the order of the determinant with an arbitrary numerical \(A\).
+\newpage
+\heading{7.1. A uniform order bound}
+Hold the diagonalizing basis at the chosen point fixed and vary the \(n\) eigenvalues independently. In this basis the two partial derivatives of \(\mathcal P\) have diagonal entries \(l_{ij},q_{ij}\) which are polynomials of degree at most \(D-1\) in the two eigenvalue pairs \((x_i,f(x_i)),(x_j,f(x_j))\). The determinant to be tested has rows
+\[
+                         l_{ij} e_{ij}^\top + q_{ij} A_{ij,:} ,
+\]
+where \(A\) is expressed in this same fixed basis. This holomorphic determinant is not identically zero, for \emph{any} fixed \(A\). On setting every \(x_i=x\) it becomes
+\[
+                   p_y(x,f(x))^{N}\det(A-f'(x)I) .
+\]
+Since \(f'\) is nonconstant we can avoid the spectrum of \(A\) and the zeros of \(p_y\). The formula in eigenvalue coordinates is holomorphic even at coincident eigenvalues.
+
+Each eigenvalue pair occurs in at most \(2n\) rows. Thus the determinant belongs to the tensor product, one factor per variable, of the space \(W_m\) of functions \(a(x,f(x))\) with \(\deg a\le m=2n(D-1)\). Put \(w=\dim W_m\). Multiples of \(p\) vanish, so
+\[
+       w\le \binom{m+2}{2}-\binom{m-D+2}{2}\le D(m+2).
+\]
+At a generic scalar point the derivatives of orders \(0,\ldots,w-1\) separate \(W_m\). Indeed the Wronskian of an analytic basis is nonzero as a function. After elimination on the Taylor series at one point the basis has distinct leading orders. The leading determinant of their derivatives has a nonzero Vandermonde factor in those orders. We exclude the zeros of this Wronskian for each eigenvalue in Section 6. This exclusion is independent of \(A\).
+
+Tensoring these invertible evaluations shows some mixed partial with each order below \(w\) is nonzero at the chosen tuple. The total vanishing order is at most \(n(w-1)=O_D(N)\). Thus the determinant on the full matrix graph also has order at most this, since restriction to a fixed diagonalizing basis cannot lower vanishing order.
+
+Finally the leading homogeneous Taylor polynomial is nonzero in some initial direction \(Q(P)\), because \(Q\) is invertible. A choice of \(P\) in \(\mathbb Q(i)^{n\times n}\) suffices by density. The resulting flow has the same first nonzero order, as only its first velocity enters the leading homogeneous term. This proves hypothesis 1, with the full determinant as witness. Lemma 3 proves Theorem A in this case.
+\newpage
+\heading{8. When there is no short scalar equation}
+Let \(\ad_B(W)=[B,W]=BW-WB\). Differentiating the identity \([X,Y]=0\) with \(Y=f(X)\) gives
+\[
+                   [Y,W]=[X,C(W)] .
+\]
+Use the simultaneous conjugation field
+\[
+       \mathcal V_H(X,Y)=([H,X],[H,Y]),\qquad
+       D(t)W=[Y(t),W]-[X(t),A(W)].
+\]
+At zero this is \(\ad_X(C-A)\), so (1) gives the required nullity. The flow conjugates both matrices by \(\exp(tP)\). Section 6 gives hypothesis 2, and the word argument of Section 7 gives hypothesis 3 with absolute bounds at each fixed order. We need a large minor of small order.
+
+\sub{A change of basis that works against any fixed \(A\)}
+Write \(h=h_0\) from Section 6. Divide the eigenvalue pairs into blocks of \(h^2\) and one leftover block of size less than \(h^2\). Within each complete block, evaluation of the \(h^2\) monomials
+\[
+                        x^a y^b,\qquad 0\le a,b<h ,
+\]
+is an invertible square matrix at a generic tuple. Indeed these monomials give independent functions on the scalar graph by absence of a relation of degree at most \(2h\). Their evaluation vectors span the full space, since otherwise a linear combination vanishes. Choose a basis of such vectors. Thus the evaluation determinant is a nontrivial holomorphic test. We exclude bad tuples as in Section 6.
+
+Use those evaluated monomials as a basis of vectors on each complete block. Diagonal multiplication by \(y\) sends the basis vector \((a,b)\) exactly to \((a,b+1)\) if \(b<h-1\). Multiplication by \(x\) similarly increases \(a\) if \(a<h-1\). At a boundary the image can be arbitrary.
+
+In that basis conjugate both operators by a diagonal matrix with weights \(u^b\), \(u\ne0\), using the identity on leftover eigenvectors. Write the resulting matrices as \(\widetilde X(u),\widetilde Y(u)\). For a rigorous rank estimate first replace every boundary column for each shift by zero. Then the resulting \(\widetilde X\) is bounded and the resulting \(\widetilde Y\), divided by \(u\), tends to a nilpotent \(J\) with \(h\) chains of length \(h\) per complete block and zero on the leftover block.
+
+There are at most \(n/h\) changed columns per matrix. This truncation is only a comparison for the rank calculation. No truncated matrices are used in the actual flow.
+\newpage
+\heading{8.1. From the shifts to a short curve}
+For a matrix \(R\) of rank \(a\), the operator \(\ad_R\) has rank at most \(2na\), by bounding left and right multiplication separately. The same upper bound holds after precomposing with any \(A\). Thus truncation changes
+\[
+             \ad_{\widetilde Y(u)}-\ad_{\widetilde X(u)} A
+\]
+by an operator of rank at most \(4N/h\), uniformly in \(u\). The operator \(A\) has been held fixed in the original coordinates throughout. All changes in Section 8 are simultaneous similarities of the target pair only.
+
+The truncated operator divided by \(u\) tends to \(\ad_J\) as \(u\) tends to positive infinity. A matrix commuting with \(J\) is determined by the images of one generating vector per chain, so its space has dimension at most \(n(n/h+h^2)\). A nonvanishing minor persists near the limit. Consequently at some simultaneous similarity \(G\) the actual operator
+\[
+ D_G=\ad_{GYG^{-1}}-\ad_{GXG^{-1}} A
+\]
+has rank at least \(N-5N/h-nh^2\). This is at least \((1-\epsilon/2)N\) by \(h\ge16/\epsilon\) and sufficiently large \(n\) depending only on \(\epsilon\).
+
+\sub{Order at the identity}
+There is a direct bound along the scaling itself. View the scaling in the original coordinates, so it is \(G(u)=S\diag(u^{b_i})S^{-1}\) with fixed basis \(S\), \(0\le b_i<h\) and \(G(1)=I\). The entries of \(D_{G(u)}\) have Laurent exponents between \(-h\) and \(h\). A witnessing \(r\)-minor has order at most \(2hr\) at \(u=1\). With \(u=e^t\) this exhibits a matrix exponential path. Its generator may depend on the point, but the nonzero Taylor coefficient is polynomial in the generator. Some generator over \(\mathbb Q(i)\) therefore works too. This suffices for Lemma 3.
+
+\textbf{A bound independent of \(h\).}
+Fix a witnessing \(r\)-minor. The denominators of \(G^{-1}\) need care here. Clearing them entry by entry could introduce an extra factor of \(n\) into the degree. Use four auxiliary linear systems of size \(N\) to control the degree. Let \(\mathcal L_B,\mathcal R_B\) denote left and right multiplication. The four terms of \(D_G\) are
+\[
+ \mathcal L_{GY}\mathcal L_G^{-1},\quad
+ -\mathcal R_{G^{-1}}\mathcal R_{GY},\quad
+ -\mathcal L_{GX}\mathcal L_G^{-1}A,\quad
+ \mathcal R_{G^{-1}}\mathcal R_{GX}A .
+\]
+Thus \(D_G=B(G)E(G)^{-1}F(G)\) by stacking four terms, with \(E\) block diagonal of size \(4N\) and all entries of \(B,E,F\) affine in \(G\). The bordered determinant with blocks \(E,F_{:,J},-B_{I,:},0\) equals \(\det(E)\det (D_G)_{I,J}\). Its degree is at most \(4N+r\). Since \(\det E(I)\ne0\), the minor has vanishing order at most \(5N\) at \(I\). Choose \(P\) with entries in \(\mathbb Q(i)\) avoiding the leading form as in Section 7.1. The curve \(G=\exp(tP)\) gives the same order. Lemma 3 now proves the other case of Theorem A. \finish
+\newpage
+\heading{9. Applying or solving a matrix equation}
+Let \(m=\Theta(n^2)\). Consider a family of linear maps \(B_X:\R^m\to\R^m\), homogeneous linear in a matrix \(X\in\R^{n\times n}\). Suppose some \(B_X\) is invertible and \(B_H\) is a sum of a bounded number of terms \(w\mapsto B_0(HU_0(w))\) or \(w\mapsto B_0(H^\top U_0(w))\) as in Section 5. The surrounding fixed linear maps are unrestricted.
+
+\hlabel{Theorem B} In the program model of Section 2, with \(X\) free as a program, either of the tasks
+\[
+                      w\longmapsto B_X w,\qquad
+                      w\longmapsto B_X^{-1} w
+\]
+requires \(\Omega_\epsilon(\RR(n))\) slots when \(q+d\le(1-\epsilon)m\). Require success for a positive-measure set of \(X\), on a positive-measure set of data \(w\) separately for each. Constants also depend on the bound on the number of terms and the comparison between \(m\) and \(n^2\). The direct task has a matching upper bound by rank decomposition of each matrix product. Each term costs one slot to multiply a data form by a scalar computed from the program. We make no such upper-bound claim for the inverse task.
+
+\textit{Proof.} Choose \(X\) with algebraically independent entries over the countable field of fixed coefficients. The exceptional set is a countable union of polynomial zero sets. Lemma 1 with \(X\) fixed gives (1) with \(C=B_X\) or \(B_X^{-1}\). Set \(\delta_H X=H\) and use \(X(t)=X+tP\). In the two cases respectively take
+\[
+           D(t)=B_{X(t)}-A,\qquad D(t)=I-B_{X(t)} A .
+\]
+Both have nullity at least \(\epsilon m\) at zero. For the direct task the determinant is nontrivial as a function of the varying parameter because of its top degree term \(\det B_{X(t)}\) in the parameter. For the inverse task the zero parameter gives the identity. Thus for a constant \(P\) in \(\mathbb Q(i)^{n\times n}\) the determinant is nonzero as a polynomial in \(t\), with degree at most \(m\). The target derivatives are \(B_H\) and \(-B_H A\), independent of \(t\). Lemma 3 applies. \finish
+
+\sub{Examples}
+For \(B_X Z=XZ\) this recovers the matrix product and systems with many right-hand sides. On all matrices \(B_X Z=XZ+ZX\) gives a Sylvester equation. On symmetric matrices \(B_X Z=XZ+ZX^\top\) gives a Lyapunov equation. In both latter cases \(X=I\) gives twice the identity. Right products fit the two permitted orientations by transposition. For symmetric matrices use \(m=n(n+1)/2\) independent coordinates. The estimate allows any fixed fractional loss in those coordinates.
+\newpage
+\heading{10. A nonlinear equation in control theory}
+Fix a real symmetric matrix \(B\). Let the parameter \(X\) be an unrestricted square matrix and the data \(W\) a symmetric matrix. Consider the continuous-time algebraic Riccati equation, in a transposed convention,
+\[
+                    XZ+ZX^\top-ZBZ+W=0,\qquad Z=Z^\top .
+\]
+A solution is regular if, putting \(S=X-ZB\), the map \(\mathcal L_S:T\mapsto ST+TS^\top\) is invertible on symmetric matrices. The implicit function theorem gives a local analytic solution branch at such a solution.
+
+\hlabel{Theorem C} Use the same program, data, help and error conventions as in Theorem B with \(m=n(n+1)/2\). On an open domain of a fixed regular solution branch, the slot bound \(\Omega_\epsilon(\RR(n))\) holds for computing \(Z\) when \(q+d\le(1-\epsilon)m\).
+
+\textit{Proof.} Holding \(X\) fixed and differentiating in \(W\) gives
+\[
+                     D_W Z=-\mathcal L_S^{-1}.
+\]
+The issue is that \(S\) itself depends on the solution. We need algebraic independence of its entries over the countable fixed coefficient field of the linearized network, which may include \(B\). Consider the polynomial map
+\[
+       (S,Z)\longmapsto (X,W)
+        =\big(S+ZB,\,-SZ-ZS^\top-ZBZ\big).
+\]
+It parameterizes all such triples after including \(Z\) as the solution, by direct substitution. The two sides have equal real dimension. Pairs \((S,Z)\) with nongeneric \(S\) form a null set and a locally Lipschitz map between spaces of the same dimension takes this set into a null set. We may take a measurable null cover. Hence for almost every \(X\), almost every \(W\) avoids all such exceptional images, by Fubini applied to the cover alone.
+
+Choose a successful program with this property, and apply Lemma 1 on its success set away from the exceptional data. With \(C=-\mathcal L_S^{-1}\) we obtain
+\[
+                          \rk(I+\mathcal L_S A)\le d+q .
+\]
+Apply the inverse argument of Theorem B with parameter \(S\) and matrix \(-A\). This step only uses algebraic independence of the selected parameter and the slot property of \(A\). It requires no circuit reparameterization by the unknown solution. \finish
+
+\sub{Scope}
+The conclusion applies in particular on regular stabilizing branches. If all eigenvalues of \(S\) have negative real part, \(ST+TS^\top=0\) makes \(e^{tS}T e^{tS^\top}\) constant and also tending to zero, hence \(T=0\). The theorem concerns varying parameters and a regular solution branch. It supplies no time estimate for numerical control software or a fixed physical system.
+\newpage
+\heading{11. Comparison and limitations}
+\sub{Why the help and error hypotheses matter}
+For exact computation on all inputs a short reduction is available. Choose \(\lambda\in\Omega\cap\R\) with \(f''(\lambda)\ne0\) and let \(J\) be strictly upper block triangular with only \(J_{12}=U\), \(J_{23}=V\) nonzero. Since \(J^3=0\),
+\[
+             f(\lambda I+J)_{13}=\tfrac12 f''(\lambda)\,UV .
+\]
+This explains why an exact matrix product inside a matrix function is to be expected. But a positive-measure success set can miss that entire family. A helper could also supply the entire distinguished block, or every error could be concentrated there. The transfer argument instead extracts an exact product from a local operator rank defect at a generic success point.
+
+The symmetric-input version is proved separately in Appendix A. There the natural ambient measure is on the independent symmetric entries. A general change of basis need not preserve symmetry.
+
+\textbf{Optional numerical consequence.} The comparison is with exact tensor rank. Using the geometric border-rank lower bound in OpenAI's \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md}{\textit{The matrix multiplication exponent is nine fourths}} (24 November 2026) gives \(\Omega_\epsilon(n^{9/4})\) slots in Theorem A, since exact real rank dominates geometric border rank. This external result was not independently reverified here. The transfer uses no numerical exponent. A matching upper bound for every analytic target remains open in this model.
+
+\sub{Related work}
+N. J. Higham and L. Lin, \href{https://eprints.maths.manchester.ac.uk/2067/1/covered/MIMS_ep2013_73.pdf}{\textit{Matrix Functions: A Short Course}}, give background on primary matrix functions and derivatives. For the numerical and analytic setting see also N. J. Higham, \href{https://doi.org/10.1137/1.9780898717778}{\textit{Functions of Matrices}} (2008). We use elementary spectral calculus on the simple-spectrum locus.
+
+M. Franchi and P. Paruolo, \href{https://doi.org/10.1016/j.laa.2011.05.005}{\textit{Inversion of regular analytic matrix functions: Local Smith form and subspace duality}} (2011), relate local Smith forms and Jordan chains. The diagonalization in Section 5 is classical. The proposed step here compares two differentiations at the same coefficient and converts the result into a tensor restriction.
+
+A. Bogdanov et al., \href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSTTCS.2023.23}{\textit{Bounded Simultaneous Messages}} (2023), Theorem 13, study exact arithmetic matrix multiplication with separate preprocessing. S. Hirahara and N. Shimizu, \href{https://eccc.weizmann.ac.il/report/2025/031/}{\textit{Error-Correction of Matrix Multiplication Algorithms}} (2025), give algorithmic reductions for entrywise agreement over finite fields. Our model has continuous real data, free fixed affine wiring and a dimension budget for joint help and output errors.
+
+Appendix A uses the constructible-image theorem of Chevalley, for example \href{https://stacks.math.columbia.edu/tag/054K}{Stacks Project, Tag 054K}.
+
+This draft generalises a Jordan-chain argument from the earlier project note \textit{Matrix multiplication with free help and low-dimensional errors}. It includes all arguments needed here. Theorem B covers its main asymptotic product bound on raw data. That note also treats preprocessing and a finite rank-error estimate outside the present argument.
+
+\textbf{Provenance.} ChatGPT 6.3 Astra led the research and drafted the proofs. Further AI-assisted work reviewed the arguments and prepared this release. The human coordinator organised the work without independently checking the mathematics. This independent draft invites specialist review. It is not an OpenAI publication. No priority is claimed.
+\newpage
+\heading{Appendix A. Symmetric matrices}
+\hlabel{Theorem D} Theorem A holds on symmetric real matrices with \(m=n(n+1)/2\) independent coordinates and budget \(q+d\le(1-\epsilon)m\). Use these coordinates also for outputs. A circuit returning all entries can be projected to them for free.
+
+We give the additional details. For simple real spectra, eigenvalues can be varied independently in small intervals by fixing an orthogonal basis. Nontrivial holomorphic tests on \(\Omega^n\) have null exceptional sets in these coordinates by real analytic uniqueness and the local submersion onto eigenvalues. For graph derivations it suffices to work in a connected real open ball of simple spectra meeting the success set in positive measure. Avoid zero sets of the countably many tests which are nonidentical on this ball. Any relation on the resulting tuple extends locally, so complex tangent directions obtained by complexifying the real analytic chart give derivations.
+
+\sub{Equations of bounded degree}
+Fix an integer \(h=\lceil128/\epsilon\rceil\), \(k=4h\), and a degree bound \(D_0\) to be chosen solely in terms of \(h,k\) below. If an irreducible scalar relation has degree at most \(D_0\), use Sections 7--7.1 with the following changes.
+
+On symmetric pairs replace \(\mathcal P\) by \((\mathcal P+\mathcal P^\top)/2\). In an orthogonal eigenbasis the two partial operators are diagonal on symmetric units indexed by unordered pairs (including the diagonal). Indeed they average the two ordered multipliers. In detail, on \(E_{ij}+E_{ji}\) with \(i<j\) the symmetrised multipliers are \((l_{ij}+l_{ji})/2\) and \((q_{ij}+q_{ji})/2\). On \(E_{ii}\) they are \(l_{ii},q_{ii}\). They commute, and the same scalar test shows \(Q\) is generically invertible. Use the tangent field from Section 7 with \(H\) replaced by \((H+H^\top)/2\). Its first velocity still spans all symmetric directions. Both orientations are allowed by Lemma 2. Each eigenvalue enters at most \(n\) rows of the determinant. The Wronskian argument gives order \(O_{D_0}(n^2)=O_{D_0}(m)\). The nonvanishing test with all eigenvalues equal remains valid on \(\Omega^n\), even if the original real intervals are disjoint.
+
+\sub{The other case}
+Use the commutator of Section 8 with \(H\) replaced by \(H-H^\top\) in the vector field. The flow is orthogonal over the complex numbers. The operator \(D(t)\) takes symmetric matrices to skew-symmetric matrices. Pad its output by \(n\) zeros to give an \(m\)-square operator. This preserves its rank. The only missing ingredient for Lemma 3 is an orthogonal curve with a large minor of bounded order. An arbitrary similarity from Section 8 would not suffice.
+\newpage
+\heading{A.1. Isotropic families of monomials}
+Let \(r_0=(2h-1)^2\), \(b_0=2kh^2+r_0+1\), and let \(\mathcal P_0\) be the span of \(x^a y^b\) for \(0\le a,b\le 2h-2\). At \(b_0\) ordered pairs of complex numbers let \(X,Y\) denote diagonal multiplication by the two coordinates.
+
+\hlabel{Lemma 4} On a nonempty Zariski open set of such lists, there exist \(v_1,\ldots,v_k\in\C^{b_0}\) such that
+\[
+            X^a Y^b v_i,\qquad 0\le a,b<h,\quad 1\le i\le k ,
+\]
+are linearly independent and span a totally isotropic space for the complex bilinear dot product.
+
+\textit{Proof.} The isotropy equations are
+\[
+       \sum_{\nu=1}^{b_0} v_{i,\nu}v_{j,\nu}p(x_\nu,y_\nu)=0
+           \qquad(i\le j,\quad p\text{ in the monomial basis of }\mathcal P_0).
+\]
+We construct one solution where their Jacobian in the \(v\)'s is onto.
+
+Give each index \(i\) a private group of \(2h^2\) pairs on \(y=x^h+c_i\), with distinct \(c_i\) and distinct abscissas in each group. On this curve the tested polynomials have degree at most \(2h^2-2\) in \(x\). Thus take nonzero weights at all these points annihilating all tests, for instance the reciprocals of the products of differences from the other abscissas by Lagrange interpolation. Give \(v_i\) square roots of these weights and let the other seeds vanish there. The smaller monomials \(0\le a,b<h\) restricted to this curve have distinct leading degrees \(a+hb\) through \(h^2-1\). The private groups give the required independence.
+
+Use the remaining \(r_0+1\) pairs as a common group. Choose them so any \(r_0\) evaluation vectors on \(\mathcal P_0\) are independent, by simultaneous nonvanishing of finitely many determinants. The unique dependence up to scale has all weights nonzero. Put the same vector of square roots of those weights on the common group for every seed. All diagonal and off-diagonal equations now hold.
+
+For the diagonal group indexed by \(i\), variations on the common group have columns \(2v_{i,\nu}\) times the evaluation vectors. These factors are nonzero, so we can prescribe each diagonal differential independently by varying the corresponding seed. Correct any spill into a pair \(i<j\) by varying \(v_i\) on the private group of \(j\) and \(v_j\) on that of \(i\). For example, on the private group of \(j\), the only nonzero seed is \(v_j\). The term \(\delta v_i\,v_j\) changes the \((i,j)\) equation, while \(2v_i\,\delta v_i=0\) there and every other pair has zero variation. Since all private weights are nonzero, these two variations give the span of the evaluation vectors on both private groups. They span all its equations, since a tested polynomial vanishing on the two groups vanishes on both entire curves by the degree bound. It is divisible by \((y-x^h-c_i)(y-x^h-c_j)\), impossible for a nonzero polynomial of \(x\)-degree at most \(2h-2\).
+\newpage
+\heading{A.2. Preserving the bilinear form}
+The implicit function theorem gives solutions with independence on a Euclidean open set of lists of pairs. By Chevalley's theorem the projection of the solution set with an independence minor nonzero is constructible. It is dense since it contains a Euclidean open set, so contains a nonempty Zariski open set. For clarity, the projection lies in an irreducible affine space. A dense finite union of locally closed sets has a dense member, which contains a nonempty open subset. This proves Lemma 4. \finish
+
+Choose a nonzero polynomial \(g\) whose nonvanishing suffices in Lemma 4. Take \(D_0\) at least its total degree and at least two. It depends only on \(h,k\). In the absence of a scalar equation of degree at most \(D_0\), the monomials of total degree at most \(D_0\) are independent on the scalar graph. Their products on independently varied coordinates are independent by tensoring evaluations. Thus \(g\) is nonidentically zero on the product of scalar graphs. Lemma 4 applies at generic eigenvalue tuples in each full block of \(b_0\) indices, using Section 6 and Appendix A.
+
+\sub{Orthogonal scaling}
+Work in an orthogonal eigenbasis. Combine the isotropic vectors from all full blocks into a space \(U\) with the indicated monomial basis. Put \(r=\dim U\), \(\ell=n-2r\). For \(n\ge h b_0\) we have
+\[
+    \ell\le n\,\frac{r_0+1}{b_0}+b_0\le 2n/h.
+\]
+Choose a dual isotropic space \(U'\) and a nondegenerate orthogonal complement \(W_0\) of dimension \(\ell\). Indeed start with dual vectors, subtract half of their symmetric Gram matrix in the original \(U\) directions to make them isotropic, then take the orthogonal complement. In the ordered splitting \(U,W_0,U'\) the form pairs the outside spaces by the identity.
+
+Both \(X,Y\) are self-adjoint for this form. In the columns of \(U\) they act exactly as the shifts in Section 8 except at \(r/h\) boundary columns for each. Delete the middle rows and columns, costing at most \(2\ell\) rank per matrix. In the \(U\) columns replace each boundary column by zero, and repair the corresponding dual rows by self-adjointness. This costs at most \(2r/h\) further rank. Explicitly, on the two outside spaces a self-adjoint block matrix has the form
+\[
+           \begin{pmatrix}A&B\\ C&A^\top\end{pmatrix},
+                   \quad B=B^\top,\quad C=C^\top .
+\]
+The columns of \(C\) vanish away from the boundary, hence so do the corresponding rows. Set \(C=0\), replace \(A\) by the truncated shift and replace its transpose in the dual block. The total change is supported on the exceptional columns and their dual rows. Keep \(B\) unchanged. To see the rank count, split the correction into the part on boundary columns and the rest on dual boundary rows. The overlap is charged once. Each part has rank at most \(r/h\), even when the lower left block is nonzero.
+\newpage
+\heading{A.3. The symmetric rank and order estimates}
+Conjugate by the diagonal scaling \(G(u)\) with weight \(u^{b-h}\) on \(X^aY^b v_i\), reciprocal weight on the corresponding dual vector and weight one on \(W_0\). This preserves the original bilinear form exactly. In standard coordinates it is complex orthogonal and \(G(1)=I\). The upper right blocks \(B\) acquire only strictly negative powers of \(u\). On \(U\) the truncated \(x\)-shifts stay fixed and the truncated \(y\)-shifts are multiplied by \(u\). On the dual space both the direction of a shift and the sign of each weight exponent reverse. The transpose of the \(y\)-shift therefore acquires \(u^{(h-b)-(h-b-1)}=u\) as well.
+
+For the modified pair, dividing the commutator operator by \(u\) and taking \(u\) to infinity leaves \(\ad_J\) on symmetric inputs. Here \(J\) is nilpotent with \(2r/h+\ell\le3n/h\) chains. Even on all matrices its centralizer has dimension at most \(3n^2/h\), by the generator argument of Section 8.1. Thus on symmetric inputs the limiting map has rank at least \(m-3n^2/h\).
+
+Returning to the unmodified pair changes each matrix by rank at most \(2\ell+2r/h\le 5n/h\), even after the scaling. Each commutator therefore loses at most \(10n^2/h\) rank. Both together give the lower bound
+\[
+         m-23n^2/h\ \ge\ (1-\epsilon/2)m
+\]
+at some finite nonzero \(u\). Here the error operator \(A\) is always fixed in the original symmetric coordinates.
+
+Each entry of the actual operator under this scaling is a Laurent polynomial of exponents between \(-2h\) and \(2h\). A nonzero minor of size \(a\) therefore has order at \(u=1\) at most \(4ha\). Substitution \(u=e^t\) preserves that order. Since the scaling is diagonal in a fixed basis with integer powers, \(G(e^t)=\exp(tK_*)\) for a constant complex skew-symmetric \(K_*\) in standard coordinates.
+
+The limit is taken only for the repaired pair. At a sufficiently large finite \(u\), persistence of a nonzero minor gives its rank estimate. Subtracting the two repair costs gives a rank estimate for the original pair at that same \(u\). It is a minor of this original operator that must be used in the Taylor argument.
+
+The basis just used may depend on the actual point, so we cannot silently hold its entries fixed in the field derivations. Instead, the nonzero Taylor coefficient obtained above is polynomial in the entries of a skew generator. Write the generator as \(P-P^\top\). The coefficient remains nonzero for some \(P\) over \(\mathbb Q(i)\) by density. Use this latter \(P\) in the flow, with \(\delta_H\) induced by \(H-H^\top\). The order is still bounded by \(4hm\). Lemma 3 applies and proves Theorem D. \finish
+
+\textbf{Rank bookkeeping.} In more detail, \(2r/h+\ell\le3n/h\) follows from \(2r\le n\) and \(\ell\le2n/h\). The two repairs cost at most \(20n^2/h\) in operator rank in total. With the centralizer loss the fraction discarded is at most \(23n^2/(hm)\le46/h\le46\epsilon/128<\epsilon/2\).
+
+\textbf{Boundary of the argument.} This appendix uses complex orthogonality only for algebraic tests. It does not evaluate a real circuit on complex data. The nonconstructive choice of \(D_0\) is sufficient for a uniform asymptotic theorem. It gives poor quantitative information at finite sizes.
+\end{document}

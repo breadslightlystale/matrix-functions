@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: Please cite the paper and release. ChatGPT 6.3 Astra was the lead AI research system. The human coordinator has not
+  independently verified the mathematics.
+title: The cost of partial information about analytic matrix functions
+authors:
+- name: ChatGPT 6.3 Astra
+version: '0.1'
+date-released: '2026-12-14'
+license: CC0-1.0
+repository-code: https://github.com/breadslightlystale/matrix-functions
+url: https://github.com/breadslightlystale/matrix-functions/releases/tag/v0.1
+keywords:
+- analytic matrix functions
+- matrix exponential
+- tensor rank
+- partial computation
+- matrix multiplication
+preferred-citation:
+  type: unpublished
+  title: The cost of partial information about analytic matrix functions
+  authors:
+  - name: ChatGPT 6.3 Astra
+  year: 2026
+  version: '0.1'
+  notes: AI-generated research draft for independent review, v0.1.
+  url: https://github.com/breadslightlystale/matrix-functions/releases/tag/v0.1

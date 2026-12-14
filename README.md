@@ -2,6 +2,14 @@
 
 **AI-generated research draft for independent review · Matrix functions v0.1 · 13 December 2026**
 
+**How hard is it to compute a small fraction of a matrix function exactly?**
+
+For non-affine primary analytic matrix functions such as the matrix exponential, Theorem A proposes a lower bound proportional to the exact real tensor rank of matrix multiplication. The model allows partial exact output and advice within a joint dimension budget. Lemma 3 gives the transfer argument. Ordinary numerical approximation is outside the claim.
+
+**Full proof text** · [Matrix-functions.tex](Matrix-functions.tex) ([plain text](https://raw.githubusercontent.com/breadslightlystale/matrix-functions/main/Matrix-functions.tex))
+
+[Versioned release](https://github.com/breadslightlystale/matrix-functions/releases/tag/v0.1) · [Citation](CITATION.cff) · [Research index](https://github.com/breadslightlystale)
+
 [Paper](Matrix-functions.pdf) · [One-page summary](Matrix-functions-summary.pdf) · [LaTeX and BibTeX](Matrix-functions-source.zip) · [Reproducible checks](Matrix-functions-supplement.zip)
 
 [Referee brief](Matrix-functions-referee.md) · [Adversarial review](Matrix-functions-review.md) · [References](CITATIONS.md) · [Release notes](RELEASE-v0.1.md)
@@ -55,3 +63,5 @@ On macOS use `shasum -a 256 -c SHA256SUMS`. Rebuild the paper and summary with `
 ChatGPT 6.3 Astra led the research and drafted the proofs. Further AI-assisted work reviewed the arguments and prepared the release. The human coordinator organised the work without independently verifying the mathematics. This independent work is not an OpenAI publication. No formal verification, priority or endorsement is claimed.
 
 Please report objections, earlier results or reproduction failures through GitHub Issues, including the version and first disputed step. Original materials are dedicated under [CC0 1.0 Universal](LICENSE) to the extent permitted by law. Third-party materials and dependencies retain their own terms.
+
+The linked TeX files are exact copies of the paper sources in the published archives. For a local build, use the complete source ZIP for the relevant paper. The checksums on this branch include the added files. For the original release, use the manifest at its tag.
